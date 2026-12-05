@@ -1,0 +1,3 @@
+# Scripts, patches and Lean sources keep LF line endings on every platform.
+# With CRLF the shell scripts and git apply fail under WSL and Linux.
+* text=auto eol=lf

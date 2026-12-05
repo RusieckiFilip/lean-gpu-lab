@@ -1,0 +1,18 @@
+name = "leanGpuLab"
+version = "0.1.0"
+defaultTargets = ["Bounds"]
+
+# Warnings fail the build. In particular "declaration uses sorry" is a warning,
+# also for an `example`, which the axiom gate cannot see.
+[leanOptions]
+warningAsError = true
+
+# Mathlib is pinned to the release tag that matches lean-toolchain.
+# Keep the two in step: change both together, then run `lake update`.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Bounds"

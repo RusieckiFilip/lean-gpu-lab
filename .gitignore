@@ -1,0 +1,16 @@
+# klon llama.cpp (przypięty commit w integration/LLAMA_CPP_COMMIT)
+external/
+
+# Lean / Lake
+.lake/
+
+# buildy
+build/
+
+# lokalne ustawienia Claude Code
+.claude/settings.local.json
+CLAUDE.local.md
+
+# pliki podręczne Pythona (ruff, interpreter)
+.ruff_cache/
+__pycache__/
