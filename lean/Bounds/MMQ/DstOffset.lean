@@ -53,10 +53,10 @@ alone; it needs a bound on the size of the buffer in bytes as well.
 
 The model is hand-written from the C++ source. A differential test against the two C++
 expressions (copied from `mmq.cuh` at both commits, compiled for the CPU) passed on 2026-11-30;
-see `notebook/2026-11-30-projekt1-start.md`. The same test checks that the four sites hold the
+see `notebook/2026-11-30-project1-start.md`. The same test checks that the four sites hold the
 same expression and that the seven operands are declared `int`. It is not part of `harness/`
 yet, and the behavior of the kernel on a GPU is not confirmed yet
-(`docs/projekt1/03-odtworzenie-32374.md`).
+(`docs/project1/03-reproduce-32374.md`).
 
 The differential test runs on the CPU, compiled by g++ (`-fwrapv` in the build that gives the
 machine value, an overflow-recording integer type in the build that gives the flags). It shows

@@ -22,7 +22,7 @@
 #               Checks that the patch applies, the test file compiles and the filter selects one case.
 #
 # Memory: a passing run compares the result with the CPU backend and needs about 36 GB of host
-# memory at the peak (4 x 8.9 GB: CPU result, two float copies, one raw copy). See docs/projekt1/03-odtworzenie-32374.md.
+# memory at the peak (4 x 8.9 GB: CPU result, two float copies, one raw copy). See docs/project1/03-reproduce-32374.md.
 #
 # Exit status: 0 if every variant ended as expected, 1 if a verdict is UNEXPECTED or INCONCLUSIVE,
 # 2 on a usage error, another nonzero value if a git or build step failed. The verdict is read from

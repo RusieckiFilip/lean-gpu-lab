@@ -1,12 +1,11 @@
 # lean
 
-Lean 4 project (Lake). Toolchain: see `lean-toolchain`. Mathlib is pinned to the matching release
-tag in `lakefile.toml`; the exact revisions are in `lake-manifest.json`.
+Lean 4 project (Lake). Toolchain: see `lean-toolchain`. No dependencies; `lakefile.toml` says how to
+add Mathlib when a file needs it.
 
 ```sh
 lake build                    # builds the Bounds library (warnings are errors) and runs the axiom gate
 lake env leanchecker Bounds   # the kernel checks every declaration of the compiled files again
-lake exe cache get            # prebuilt Mathlib, needed only once a file imports Mathlib
 ```
 
 ## Independent checks

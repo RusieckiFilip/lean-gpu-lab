@@ -40,7 +40,7 @@ if git -C external/llama.cpp rev-parse --git-dir >/dev/null 2>&1; then
     if [ -n "$pin" ] && [ "$head" = "$pin" ]; then rel="matches the pin"; else rel="DIFFERS from the pin"; fi
     echo "llama.cpp:  pin ${pin:0:12}, external/llama.cpp at ${head:0:12} ($rel)"
 else
-    echo "llama.cpp:  pin ${pin:0:12}, external/llama.cpp not cloned yet (docs/projekt1/01-srodowisko.md, section 3)"
+    echo "llama.cpp:  pin ${pin:0:12}, external/llama.cpp not cloned yet (docs/project1/01-environment.md, section 3)"
 fi
 
 # This repository.

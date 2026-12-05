@@ -34,14 +34,14 @@ cd "$t" || exit 1
 git init -q -b main
 git config user.name selftest
 git config user.email selftest@example.invalid
-mkdir -p githooks .claude/hooks harness docs/projekt1 integration lean/Bounds/MMQ results/perf "results/run 1"
+mkdir -p githooks .claude/hooks harness docs/project1 integration lean/Bounds/MMQ results/perf "results/run 1"
 cp "$repo"/githooks/commit-msg "$repo"/githooks/pre-commit "$repo"/githooks/lean_tokens.py githooks/
 cp "$repo"/.claude/hooks/guard.sh "$repo"/.claude/hooks/session-start.sh .claude/hooks/
 cp "$repo"/.claude/settings.json .claude/
 cp "$repo"/.gitignore .gitignore
 echo "judge" > harness/README.md
-echo "owner's document" > docs/dokument-wstepny.md
-echo "notes" > docs/projekt1/00.md
+echo "owner's document" > docs/project-description.md
+echo "notes" > docs/project1/00.md
 printf '# pin\n%s\n' 0123456789abcdef0123456789abcdef01234567 > integration/LLAMA_CPP_COMMIT
 echo "layout" > results/README.md
 echo "run 1" > results/perf/a.log
@@ -103,9 +103,9 @@ printf 'theorem t : True := trivial\n' > lean/T.lean
 try_commit "sorry staged but removed in the working tree is refused" 1 "lean/T.lean:1: sorry"
 git mv lean/Ok.lean lean/Renamed.lean; printf 'theorem ok : True := by sorry\n' > lean/Renamed.lean; git add lean/Renamed.lean
 try_commit "a renamed file with sorry is refused" 1 "lean/Renamed.lean:1: sorry"
-echo "x" > docs/projekt1/00.md; git add docs/projekt1/00.md
+echo "x" > docs/project1/00.md; git add docs/project1/00.md
 try_commit "Co-Authored-By in a real commit is refused" 1 "commit-msg: refused" $'Update notes\n\nCo-Authored-By: Claude <noreply@anthropic.com>'
-echo "x" > docs/projekt1/00.md; git add docs/projekt1/00.md
+echo "x" > docs/project1/00.md; git add docs/project1/00.md
 try_commit "a normal commit with Assisted-by goes through" 0 "" $'Update notes\n\nAssisted-by: Claude Code'
 
 # ---------------------------------------------------------------- guard.sh
@@ -117,7 +117,7 @@ run_guard() {  # run_guard <name> <expected exit> [<text>] [<absent text>]
     reset_repo
 }
 run_guard "clean tree" 0
-echo "x" >> docs/projekt1/00.md
+echo "x" >> docs/project1/00.md
 run_guard "change outside protected paths" 0
 mkdir -p .claude/agents; echo "x" > .claude/agents/reviewer.md
 run_guard "new agent file is not protected" 0
@@ -125,8 +125,8 @@ echo "x" >> harness/README.md
 run_guard "modified harness file" 2 "M harness/README.md"
 echo "x" > harness/new.sh
 run_guard "new file in harness/" 2 "?? harness/new.sh"
-echo "x" >> docs/dokument-wstepny.md
-run_guard "owner's document" 2 "docs/dokument-wstepny.md"
+echo "x" >> docs/project-description.md
+run_guard "owner's document" 2 "docs/project-description.md"
 echo "ffff" > integration/LLAMA_CPP_COMMIT
 run_guard "the pin" 2 "integration/LLAMA_CPP_COMMIT"
 echo "{}" > .claude/settings.json

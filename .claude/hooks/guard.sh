@@ -5,7 +5,7 @@
 # `tee` targets of Bash commands that Claude Code can analyze. A script or a program that writes a
 # file itself gets past them, so this hook reads `git status` after every command and every edit.
 #
-# Protected paths: harness/ (the judge, harness/README.md), docs/dokument-wstepny.md (the owner's
+# Protected paths: harness/ (the judge, harness/README.md), docs/project-description.md (the owner's
 # document), integration/LLAMA_CPP_COMMIT (the pin), and the rules and hooks that limit this
 # session: .claude/settings.json, .claude/hooks/, githooks/.
 # Results: a committed file under results/ must not change, move or disappear; a new run goes to a
@@ -21,7 +21,7 @@ cd "${CLAUDE_PROJECT_DIR:-.}" 2>/dev/null || exit 0
 top="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
 cd "$top" || exit 0
 
-protected='^(harness/|docs/dokument-wstepny\.md$|integration/LLAMA_CPP_COMMIT$|\.claude/settings\.json$|\.claude/hooks/|githooks/)'
+protected='^(harness/|docs/project-description\.md$|integration/LLAMA_CPP_COMMIT$|\.claude/settings\.json$|\.claude/hooks/|githooks/)'
 changed=()
 evidence=()
 while IFS= read -r -d '' entry; do

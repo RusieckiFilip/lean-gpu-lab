@@ -14,7 +14,7 @@
       "Bash(gh issue create *)",
       "Bash(gh issue comment *)",
       "Edit(/harness/**)",
-      "Edit(/docs/dokument-wstepny.md)",
+      "Edit(/docs/project-description.md)",
       "Edit(/integration/LLAMA_CPP_COMMIT)"
     ],
     "deny": [

@@ -5,7 +5,7 @@ inference of open-weight models, with proofs in Lean 4. The practical goal is be
 consumer Blackwell (RTX 50, sm_120). Results are meant to reach users as fixes and bug reports in
 projects they already use (llama.cpp, vLLM), not as a library to install.
 
-Status: early setup. The project description is in Polish: [docs/dokument-wstepny.md](docs/dokument-wstepny.md).
+Status: early setup. The project description: [docs/project-description.md](docs/project-description.md).
 
 ## Current work: Project 1
 
@@ -18,10 +18,10 @@ the native FP4 path on sm_120.
   whose column index and row count are valid `int` values. This is one expression, not the
   kernel: allocation sizes, the write-back index and the MoE path are not modeled yet.
 - [integration/repro-32374/](integration/repro-32374/): script and patch to reproduce #32374 on a GPU.
-- [docs/projekt1/](docs/projekt1/) (Polish): the order of the first runs on the GPU
-  (`00-pierwsze-uruchomienie.md`), environment setup, first compute-sanitizer sweep, reproduction
+- [docs/project1/](docs/project1/): the order of the first runs on the GPU
+  (`00-first-run.md`), environment setup, first compute-sanitizer sweep, reproduction
   steps, and a note on the NVFP4 scale buffer with a proposed memory-bounds theorem
-  (`04-skale-nvfp4.md`).
+  (`04-nvfp4-scales.md`).
 
 ## Layout
 
