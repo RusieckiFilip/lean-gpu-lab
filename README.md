@@ -83,4 +83,17 @@ every statement without the notation of the library.
 
 ## License
 
-Not chosen yet.
+Licensed under either of
+
+- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
+- MIT license ([LICENSE-MIT](LICENSE-MIT))
+
+at your option.
+
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in
+this repository by you, as defined in the Apache-2.0 license, shall be dual licensed as above,
+without any additional terms or conditions.
+
+The patch in `integration/repro-32374/` and the short quotes of llama.cpp source code in `docs/`
+and `notebook/` come from llama.cpp and stay under its MIT license (Copyright (c) 2023-2026 The
+ggml authors); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
