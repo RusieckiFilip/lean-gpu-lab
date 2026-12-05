@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# commit-msg hook: refuses a commit message with a Co-Authored-By or Claude-Session line.
+#
+# Rule (CLAUDE.md): commits carry "Assisted-by: Claude Code", never "Co-Authored-By". A session can
+# be given an instruction that conflicts with this rule, for example an attribution reminder that
+# asks for both lines. In the owner's rltraffic repository the same rule was broken 25 times in four
+# days when such a conflict was resolved silently in favour of the instruction (see githooks/commit-msg
+# there). This hook makes that path impossible; the conflict itself is still raised with the owner.
+#
+# Activate once per clone: git config core.hooksPath githooks
+# Test: .claude/hooks/selftest.sh
+set -u
+msg_file="$1"
+pattern='^[[:space:]]*(Co-Authored-By|Claude-Session)[[:space:]]*:'
+if grep -qiE "$pattern" "$msg_file"; then
+    echo "commit-msg: refused, the message has a Co-Authored-By or Claude-Session line." >&2
+    echo "  This repository uses 'Assisted-by: Claude Code' instead (CLAUDE.md). Remove:" >&2
+    grep -niE "$pattern" "$msg_file" | sed 's/^/    line /' >&2
+    exit 1
+fi
+exit 0

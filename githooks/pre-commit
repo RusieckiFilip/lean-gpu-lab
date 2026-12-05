@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# pre-commit hook: refuses a commit whose staged Lean files under lean/ contain sorry,
+# native_decide, a declaration with the keyword `axiom` or another shortcut from rule 1 of the Lean
+# judge (githooks/lean_tokens.py has the list).
+#
+# A sketch with sorry while working is fine; the gate is the commit. The scan reads the staged
+# version of each file, which is what the commit will contain, not the working tree. It is a quick
+# text check, not the judge: the axiom audit and the allowlist of meta-programming stay there.
+#
+# Activate once per clone: git config core.hooksPath githooks
+# Test: .claude/hooks/selftest.sh
+set -uo pipefail
+root="$(git rev-parse --show-toplevel)" || exit 1
+files=()
+while IFS= read -r -d '' f; do
+    files+=("$f")
+done < <(git diff --cached --name-only -z --diff-filter=ACMR -- 'lean/*.lean')
+[ "${#files[@]}" -eq 0 ] && exit 0
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "pre-commit: refused, python3 is not on PATH, so the staged Lean files cannot be scanned." >&2
+    exit 1
+fi
+python3 "$root/githooks/lean_tokens.py" --staged "${files[@]}" && exit 0
+status=$?
+if [ "$status" -eq 1 ]; then
+    echo "pre-commit: refused, the staged Lean files above contain a forbidden token (CLAUDE.md, rule 2)." >&2
+else
+    echo "pre-commit: refused, the scan of the staged Lean files failed (exit $status)." >&2
+fi
+exit 1

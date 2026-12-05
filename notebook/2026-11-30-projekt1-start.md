@@ -292,3 +292,21 @@ Wnioski dla projektu:
 - Argument do wpisu na blogu: błąd kernela inferencji użytego do generowania danych w RL nie psuje jednej odpowiedzi, tylko po cichu dane treningowe. Stąd wartość granic udowodnionych dla buforów takich jak `src1_scale`.
 
 **Wniosek.** Najdroższa część tego rachunku to ten sam reżim, w którym działa projekt, tylko w skali laptopa. Pierwszą liczbą, która to pokaże, będzie przepustowość przy `n = 1` z kroku 5.
+
+## 13. Zabezpieczenia na wzór rltraffic (5.12)
+
+**Skąd.** Przejrzałem `.claude/` w rltraffic (commit `1c0b2602`, 30.11): pięciu agentów, pięć komend, strażnik `scripts/claude_guard.sh` uruchamiany po każdym poleceniu i edycji oraz hook `commit-msg`. Hook powstał, bo zasadę o stopkach w commitach złamano tam 25 razy, gdy sesja dostała sprzeczną instrukcję i rozstrzygnęła ją po cichu. Sesja w chmurze, w której to piszę, też dostała instrukcję dopisywania `Co-Authored-By` i `Claude-Session`. Decyzja (opcja A): najpierw zabezpieczenia; agenci `llama-cartographer` i `reviewer` po logach z kroków 1–4; skille tylko dla procedur sprawdzonych raz ręcznie. Koordynatora z rltraffic nie przenosimy, bo tę rolę pełnią właściciel, rozmowa w projekcie i ten notatnik.
+
+**Co dodaje `zmiany-do-zatwierdzenia/zabezpieczenia.patch`:**
+
+- `githooks/commit-msg` odrzuca `Co-Authored-By` i `Claude-Session`.
+- `githooks/pre-commit` z `githooks/lean_tokens.py` odrzuca commit, w którym zatwierdzane pliki `lean/` mają tokeny z reguły 1 sędziego. Lista i lekser są skopiowane bez zmian ze `scan_tokens.py`. Bramką jest commit, a nie każda edycja (tak proponowałem w rozmowie), bo szkic z `sorry` w trakcie pracy jest normalny.
+- `.claude/hooks/guard.sh` (PostToolUse) czyta `git status` po każdym poleceniu i edycji. Zgłasza zmiany w `harness/`, `docs/dokument-wstepny.md`, `integration/LLAMA_CPP_COMMIT`, `.claude/settings.json`, `.claude/hooks/` i `githooks/` oraz zmienione, przeniesione albo usunięte zatwierdzone pliki w `results/`.
+- `.claude/hooks/session-start.sh` (SessionStart) podaje stan karty, `nvcc`, przypięty commit i klon, `git status` oraz to, czy hooki gita są włączone.
+- `.claude/settings.json`: `deny` dla edycji ustawień, hooków i `githooks/`, dla `--no-verify` i zmiany `core.hooksPath`; `ask` dla `harness/`, `docs/dokument-wstepny.md` i `integration/LLAMA_CPP_COMMIT`.
+
+**Sprawdzenie, w chmurze.** `.claude/hooks/selftest.sh`: 53 przypadki w tymczasowym repo. Każdy przypadek odmowy sprawdza też jej powód, nie tylko kod wyjścia: pierwsza wersja testu zaliczała „odmowę”, która była pustym commitem, bo brakowało katalogu. 11 mutacji hooków (m.in. strażnik bez `harness/`, skaner bez usuwania komentarzy, hook czytający kopię roboczą zamiast indeksu): test wykrywa każdą. Łatka stosuje się sama i z dwiema pozostałymi w każdej kolejności, a ten sam zestaw łatek daje identyczne drzewo. Logi: `zmiany-do-zatwierdzenia/wyniki-zabezpieczenia/`.
+
+**Ograniczenia.** Reguły Bash nie są granicą bezpieczeństwa (`git -c core.hooksPath=… commit` je omija); każdy commit i tak wymaga zgody właściciela. Strażnik widzi tylko to, co widzi git, więc nie zmiany w ignorowanym `.claude/settings.local.json` (tam działa tylko reguła `deny`). Dopóki zmiana w chronionej ścieżce nie jest zatwierdzona, strażnik powtarza zgłoszenie po każdym poleceniu. Powtórzenie kroków 5 i 6 z `00` po zatwierdzeniu ich wyników zostanie zgłoszone jako nadpisanie, bo `00` używa stałych nazw, a `results/README.md` zaleca nazwy z datą.
+
+**Środowisko laptopa (5.12, z terminala; potwierdzi `hw/collect_env.sh`).** WSL ma 47 GiB pamięci, 16 GiB swapu i 16 rdzeni. Wersje pakietów (git 2.53, Boost 1.90, apt 3) wskazują na Ubuntu 26.04. Tam `cuda-toolkit` z repozytorium Ubuntu to 13.1, więc CUDA instalujemy jako `cuda-toolkit-13-5` z repozytorium NVIDII `ubuntu2604`. Conda włącza się sama (`(base)`) i do pracy w repo trzeba ją wyłączyć, żeby nie podmieniała narzędzi. Przy pustym systemie zajęte jest 13 GiB, w tym 11 GiB „shared”, a `/dev/shm` jest pusty i procesy biorą ok. 1 GB. Do wyjaśnienia przed odtworzeniem #32374, które potrzebuje ok. 36 GB.

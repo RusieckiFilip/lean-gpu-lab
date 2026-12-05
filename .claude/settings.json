@@ -12,11 +12,45 @@
       "Bash(gh pr comment *)",
       "Bash(gh pr review *)",
       "Bash(gh issue create *)",
-      "Bash(gh issue comment *)"
+      "Bash(gh issue comment *)",
+      "Edit(/harness/**)",
+      "Edit(/docs/dokument-wstepny.md)",
+      "Edit(/integration/LLAMA_CPP_COMMIT)"
     ],
     "deny": [
       "Bash(nvflash *)",
-      "Bash(sudo nvflash *)"
+      "Bash(sudo nvflash *)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/settings.local.json)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/githooks/**)",
+      "Bash(git *--no-verify*)",
+      "Bash(git config *core.hooksPath*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-start.sh\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.sh\"",
+            "timeout": 30
+          }
+        ]
+      }
     ]
   }
 }
